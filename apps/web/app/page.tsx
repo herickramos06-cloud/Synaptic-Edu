@@ -1,102 +1,99 @@
-import Image, { type ImageProps } from "next/image";
-import { Button } from "@repo/ui/button";
-import styles from "./page.module.css";
+"use client";
 
-type Props = Omit<ImageProps, "src"> & {
-  srcLight: string;
-  srcDark: string;
-};
+import { algebraM1 } from "@repo/content";
+import { dueReviews, progressPercent, STAGE_LABELS, STAGES } from "@repo/engine";
+import Link from "next/link";
+import { BRAND } from "../lib/brand";
+import { useLearning } from "../lib/learning";
 
-const ThemeImage = (props: Props) => {
-  const { srcLight, srcDark, ...rest } = props;
-
-  return (
-    <>
-      <Image {...rest} src={srcLight} className="imgLight" />
-      <Image {...rest} src={srcDark} className="imgDark" />
-    </>
-  );
+const STAGE_HINTS: Record<(typeof STAGES)[number], string> = {
+  diagnostico: "Vemos desde dónde partes",
+  activacion: "Descubres que ya sabías",
+  exposicion: "Exploras con interactivos",
+  verificacion: "Compruebas que entendiste",
+  conexion: "Ves cómo todo se conecta",
+  espaciado: "Repasas para no olvidar",
+  proyecto: "Creas algo tuyo",
 };
 
 export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <ThemeImage
-          className={styles.logo}
-          srcLight="turborepo-dark.svg"
-          srcDark="turborepo-light.svg"
-          alt="Turborepo logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>apps/web/app/page.tsx</code>
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const { ready, progressOf, now } = useLearning();
+  const progress = ready ? progressOf(algebraM1.id) : null;
+  const pct = progress ? progressPercent(progress) : 0;
+  const started = progress ? progress.completedStages.length > 0 || progress.diagnostic !== undefined : false;
+  const done = progress?.stage === "completado";
+  const due = progress ? dueReviews(progress.reviews, now()) : [];
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new/clone?demo-description=Learn+to+implement+a+monorepo+with+a+two+Next.js+sites+that+has+installed+three+local+packages.&demo-image=%2F%2Fimages.ctfassets.net%2Fe5382hct74si%2F4K8ZISWAzJ8X1504ca0zmC%2F0b21a1c6246add355e55816278ef54bc%2FBasic.png&demo-title=Monorepo+with+Turborepo&demo-url=https%3A%2F%2Fexamples-basic-web.vercel.sh%2F&from=templates&project-name=Monorepo+with+Turborepo&repository-name=monorepo-turborepo&repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fturborepo%2Ftree%2Fmain%2Fexamples%2Fbasic&root-directory=apps%2Fdocs&skippable-integrations=1&teamSlug=vercel&utm_source=create-turbo"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://turborepo.dev/docs?utm_source"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
+  return (
+    <main className="page stack-lg">
+      <header className="stack hero-glow" style={{ paddingTop: 24 }}>
+        <span className="eyebrow">{BRAND.name}</span>
+        <h1 className="display">
+          Todo está conectado.
+          <br />
+          <span style={{ color: "var(--violet-strong)" }}>Ahora lo verás.</span>
+        </h1>
+        <p className="muted">
+          Aprende entendiendo, no memorizando. A tu ritmo, con un tutor que te hace preguntas en vez de darte las
+          respuestas.
+        </p>
+      </header>
+
+      {due.length > 0 ? (
+        <Link href="/repaso" className="card card-accent spread appear">
+          <span className="stack-sm">
+            <span className="chip chip-violet">Repaso pendiente</span>
+            <span>
+              {algebraM1.spacing.itemsPerReview} preguntas de {algebraM1.discipline} · 2 minutos
+            </span>
+          </span>
+          <span className="btn btn-primary btn-sm">Repasar</span>
+        </Link>
+      ) : null}
+
+      <section className="card stack">
+        <div className="spread">
+          <span className="chip chip-violet">
+            {algebraM1.discipline} · M{algebraM1.number}
+          </span>
+          <span className="tiny muted">≈ {algebraM1.estimatedMinutes} min en partes cortas</span>
         </div>
-        <Button appName="web" className={styles.secondary}>
-          Open alert
-        </Button>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://vercel.com/templates?search=turborepo&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://turborepo.dev?utm_source=create-turbo"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to turborepo.dev →
-        </a>
+        <h2>{algebraM1.title}</h2>
+        <p className="muted">{algebraM1.subtitle}</p>
+        {started ? (
+          <div className="stack-sm">
+            <div className="progress" aria-label={`Progreso ${pct} %`}>
+              <span style={{ width: `${pct}%` }} />
+            </div>
+            <span className="tiny muted">
+              {done ? "Completado" : `${pct} % · ahora: ${STAGE_LABELS[progress!.stage as (typeof STAGES)[number]]}`}
+            </span>
+          </div>
+        ) : null}
+        <Link href="/m1" className="btn btn-primary btn-block">
+          {!ready ? "Cargando…" : done ? "Ver resumen" : started ? "Continuar" : "Empezar"}
+        </Link>
+      </section>
+
+      <section className="stack">
+        <h3>Cómo aprendes aquí</h3>
+        <div className="stage-list">
+          {STAGES.map((s, k) => (
+            <div key={s} className="card-inset stack-sm">
+              <span className="tiny muted">{k + 1}</span>
+              <strong className="small">{STAGE_LABELS[s]}</strong>
+              <span className="tiny muted">{STAGE_HINTS[s]}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <footer className="stack-sm tiny muted" style={{ textAlign: "center" }}>
+        <span>Prototipo de validación · no guarda datos personales · todo queda en este dispositivo</span>
+        <Link href="/facilitador" style={{ textDecoration: "underline" }}>
+          Para facilitadores
+        </Link>
       </footer>
-    </div>
+    </main>
   );
 }

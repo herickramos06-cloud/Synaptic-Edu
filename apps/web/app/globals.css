@@ -1,50 +1,71 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Estilos propios de la app web. Los tokens y componentes base vienen de @repo/ui/styles.css. */
+
+.hero-glow {
+  position: relative;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.hero-glow::before {
+  content: "";
+  position: absolute;
+  inset: -120px -40px auto;
+  height: 360px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(108, 99, 255, 0.28), transparent 65%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.stage-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-2);
+}
+
+@media (min-width: 560px) {
+  .stage-list {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
+.timeline > div {
+  display: grid;
+  grid-template-columns: 70px 110px 1fr;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 6px;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+.timeline > div:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.025);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
 }
 
-.imgDark {
-  display: none;
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+.data-table th {
+  color: var(--text-2);
+  font-weight: 500;
+  font-size: 12px;
+}
 
-  .imgLight {
-    display: none;
-  }
-  .imgDark {
-    display: unset;
-  }
+/* Expresiones sobre fondo violeta: las letras en blanco para que se lean. */
+.math-on-accent i {
+  color: #fff;
 }

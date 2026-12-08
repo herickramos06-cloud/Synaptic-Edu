@@ -86,7 +86,7 @@ function replyText(ctx: TutorContext, history: TutorMessage[]): string {
       const p = ctx.project;
       if (!p) return "Cuéntame tu fórmula y qué representa la letra.";
       if (turns.length === 0) {
-        return `Tu fórmula ${p.expression} describe bien cómo cambia todo según ${p.meaning}. Una pregunta para pensarla mejor: si ${p.variable} fuera 0, ¿cuánto daría, y tiene sentido eso en tu situación?`;
+        return `Tu fórmula ${p.expression} usa bien la letra ${p.variable} para «${p.meaning}». Una pregunta para pensarla mejor: si ${p.variable} fuera 0, ¿cuánto daría, y tiene sentido eso en tu situación?`;
       }
       return "Buena reflexión. Pensar en los casos extremos es lo que hacen los científicos para probar una fórmula. Tu tarjeta está lista.";
     }

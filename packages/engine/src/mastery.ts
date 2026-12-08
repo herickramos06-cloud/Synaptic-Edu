@@ -10,7 +10,8 @@ import type { Item, ItemType, MasteryRules, Module } from "@repo/content";
  * Pedir pista nunca cuenta como error.
  */
 
-export const MAX_TRIES_PER_ITEM = 2;
+/** Intentos por ejercicio. Al segundo error seguido interviene el tutor; el tercero es el último. */
+export const MAX_TRIES_PER_ITEM = 3;
 
 export type ItemOutcome = "correct" | "helped" | "missed";
 

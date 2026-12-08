@@ -50,7 +50,8 @@ export interface ModuleProgress {
   updatedAt: string;
   stage: Stage | "completado";
   completedStages: Stage[];
-  diagnostic?: { answers: Record<string, boolean>; weak: string[] };
+  /** `weak` aparece cuando se respondieron todas las preguntas. */
+  diagnostic?: { answers: Record<string, boolean>; weak?: string[] };
   activation?: { solved: boolean; errors: number; hinted: boolean; tutorExchanges: number };
   exposition: { index: number };
   verification: { records: ItemRecord[]; active?: ActiveItem; paused?: boolean };
