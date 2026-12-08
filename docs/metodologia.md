@@ -31,11 +31,12 @@ Objetivo: que el estudiante **no avance sin entender**, sin que se sienta examin
 | Regla | Valor |
 |---|---|
 | Acierto sin ayuda | 1 punto |
-| Acierto después de pedir pista | 0,5 puntos |
+| Acierto después de pedir pista, o en el 2.º o 3.er intento | 0,5 puntos |
 | Error | 0 puntos (no resta) |
+| Intentos por ejercicio | Hasta 3. Después se muestra cómo se resuelve y el tema queda para repaso |
 | Pedir pista | **Nunca** cuenta como fallo |
-| Para pasar | 3 puntos, con aciertos en **al menos 2 tipos** distintos de ejercicio |
-| 2 errores seguidos | Interviene el tutor socrático |
+| Para pasar | 3 puntos, con aciertos en **al menos 2 tipos** distintos de ejercicio y al menos 1 punto en cada concepto del módulo |
+| 2 errores seguidos | Interviene el tutor socrático (abre la conversación con una pregunta sobre el error detectado). Desde el primer error el estudiante puede abrirlo por su cuenta |
 | 10 ejercicios sin dominio | No se bloquea: pausa amable, el tema queda marcado para repaso prioritario y puede seguir |
 
 Tipos de ejercicio: opción múltiple, respuesta numérica, escribir una expresión, traducir una frase a

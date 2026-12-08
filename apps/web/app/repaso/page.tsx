@@ -1,6 +1,6 @@
 "use client";
 
-import { algebraM1 as module } from "@repo/content";
+import { algebraM1 as m1 } from "@repo/content";
 import { dueReviews, nextReview, pickReviewItems } from "@repo/engine";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -9,7 +9,7 @@ import { formatDay } from "../../components/stages/SpacingStage";
 import { useModuleLearning } from "../../lib/learning";
 
 export default function ReviewPage() {
-  const { ready, progress, update, track, now } = useModuleLearning(module.id, "espaciado");
+  const { ready, progress, update, track, now } = useModuleLearning(m1.id, "espaciado");
   const [index, setIndex] = useState(0);
   const [correct, setCorrect] = useState(0);
   const [finished, setFinished] = useState(false);
@@ -21,7 +21,7 @@ export default function ReviewPage() {
   useEffect(() => {
     if (!slot || slot.itemIds) return;
     const previous = progress.reviews.filter((r) => r.index < slot.index).flatMap((r) => r.itemIds ?? []);
-    const ids = pickReviewItems(module, records, module.spacing.itemsPerReview, previous).map((i) => i.id);
+    const ids = pickReviewItems(m1, records, m1.spacing.itemsPerReview, previous).map((i) => i.id);
     update((p) => ({
       ...p,
       reviews: p.reviews.map((r) => (r.index === slot.index && !r.itemIds ? { ...r, itemIds: ids } : r)),
@@ -44,7 +44,7 @@ export default function ReviewPage() {
         <div className="card card-success stack pop">
           <span className="chip chip-teal">Repaso hecho</span>
           <h2>
-            {correct} de {module.spacing.itemsPerReview} a la primera.
+            {correct} de {m1.spacing.itemsPerReview} a la primera.
           </h2>
           <p className="muted">
             Cada repaso hace que el recuerdo dure más. {upcoming ? `El próximo es el ${formatDay(upcoming.dueAt)}.` : "Terminaste todos tus repasos de este módulo."}
@@ -81,7 +81,7 @@ export default function ReviewPage() {
     );
   }
   const items = slot.itemIds
-    .map((id) => module.verification.items.find((i) => i.id === id))
+    .map((id) => m1.verification.items.find((i) => i.id === id))
     .filter((i) => i !== undefined);
 
   const item = items[index];

@@ -1,6 +1,6 @@
 "use client";
 
-import { algebraM1 as module } from "@repo/content";
+import { algebraM1 as m1 } from "@repo/content";
 import { masteryStatus, progressPercent, STAGE_LABELS, summarizeSession } from "@repo/engine";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -59,10 +59,10 @@ export default function FacilitatorPage() {
     );
   }
 
-  const progress = progressOf(module.id);
+  const progress = progressOf(m1.id);
   const summary = summarizeSession(events);
-  const mastery = masteryStatus(module, progress.verification.records);
-  const misconceptionName = (id: string) => module.misconceptions.find((m) => m.id === id)?.name ?? id;
+  const mastery = masteryStatus(m1, progress.verification.records);
+  const misconceptionName = (id: string) => m1.misconceptions.find((m) => m.id === id)?.name ?? id;
 
   const exportData = () => {
     const blob = new Blob(
@@ -194,7 +194,7 @@ export default function FacilitatorPage() {
               {summary.misconceptions.map((m) => (
                 <tr key={m.id}>
                   <td>{misconceptionName(m.id)}</td>
-                  <td className="muted small">{module.misconceptions.find((x) => x.id === m.id)?.example}</td>
+                  <td className="muted small">{m1.misconceptions.find((x) => x.id === m.id)?.example}</td>
                   <td>×{m.count}</td>
                 </tr>
               ))}

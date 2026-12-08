@@ -69,9 +69,9 @@ function freshSession(): Session {
 }
 
 function freshProgress(moduleId: string, sessionId: string, offset: number): ModuleProgress {
-  const module = getModule(moduleId);
-  if (!module) throw new Error(`Módulo desconocido: ${moduleId}`);
-  return createProgress(module, sessionId, new Date(Date.now() + offset));
+  const mod = getModule(moduleId);
+  if (!mod) throw new Error(`Módulo desconocido: ${moduleId}`);
+  return createProgress(mod, sessionId, new Date(Date.now() + offset));
 }
 
 const LearningContext = createContext<LearningApi | null>(null);

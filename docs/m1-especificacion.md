@@ -24,8 +24,9 @@ micro-sesiones de 5–10 min.
 | `patrones` | Continuar un patrón aritmético | 3, 7, 11, 15, ... |
 | `doble-mitad` | Doble, triple, mitad | La mitad de 18 |
 
-Mapa (grafo sin ciclos): `enteros → orden-operaciones → evaluar`; `numero-faltante → variable`;
-`patrones → variable`; `doble-mitad → traducir`; `variable → traducir → evaluar`.
+Mapa (grafo sin ciclos): `numero-faltante → variable`; `patrones → variable`;
+`variable → traducir`; `doble-mitad → traducir`; `variable → evaluar`; `orden-operaciones → evaluar`;
+`enteros → evaluar`.
 
 Si el diagnóstico detecta un prerrequisito flojo, M1 muestra una **tarjeta de refuerzo** justo antes del
 contenido que lo necesita. Nunca bloquea.
@@ -35,6 +36,7 @@ contenido que lo necesita. Nunca bloquea.
 | ID | Error típico | Ejemplo |
 |---|---|---|
 | `letra-objeto` | La letra como objeto o abreviatura | "3m son 3 mangos" (en vez de 3 veces el precio) |
+| `letra-ignorada` | Ignorar la letra o darle valor 0 | "n + 4 vale 4" |
 | `yuxtaposicion` | Leer `2x` como dígitos pegados | x = 5 → 2x = 25 |
 | `multiplicacion-como-suma` | Leer `2x` como `2 + x` | x = 5 → 2x = 7 |
 | `falta-de-cierre` | Creer que `n + 4` "no está terminado" | "hay que escribir n4" |
@@ -45,6 +47,7 @@ contenido que lo necesita. Nunca bloquea.
 | `doble-cuadrado` | Confundir doble con cuadrado | "el doble de n" → n² |
 | `parentesis-omitido` | Olvidar agrupar | "el triple de la suma de n y 1" → 3n + 1 |
 | `operacion-inversa` | Aplicar la operación en vez de deshacerla | n + 7 = 12 → n = 19 |
+| `juntar-terminos` | Sumar un número con un término que tiene letra | 10 + 2g → 12g |
 
 Referencia académica de los primeros: Küchemann (1981), interpretaciones de la letra en álgebra
 escolar; MacGregor y Stacey (1997), errores de traducción.
@@ -75,7 +78,7 @@ Acabas de hacer álgebra."
 6. **Tarjeta concepto:** cómo evaluar (sustituir y multiplicar antes de sumar).
 
 ### 3. Verificación
-Banco de 15 ejercicios (5 por concepto) de 4 tipos: opción múltiple, número, expresión, traducción.
+Banco de 16 ejercicios (5 de variable, 5 de traducir, 6 de evaluar) de 4 tipos: opción múltiple, número, expresión, traducción.
 Reglas del control de dominio en [`metodologia.md`](metodologia.md). En M1 además se exige al menos un
 acierto en cada uno de los 3 conceptos.
 

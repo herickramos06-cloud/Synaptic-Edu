@@ -113,8 +113,8 @@ export async function POST(request: Request) {
   const parsed = tutorRequestSchema.safeParse(body);
   if (!parsed.success) return new Response("Solicitud inválida.", { status: 400 });
 
-  const module = getModule(parsed.data.moduleId);
-  const context = module ? buildContext(module, parsed.data) : null;
+  const mod = getModule(parsed.data.moduleId);
+  const context = mod ? buildContext(mod, parsed.data) : null;
   if (!context) return new Response("Contexto no encontrado.", { status: 400 });
 
   const encoder = new TextEncoder();

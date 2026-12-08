@@ -58,7 +58,7 @@ function Stepper({ current, completed }: { current: Stage | "completado"; comple
 }
 
 export function ModulePlayer({ moduleId }: { moduleId: string }) {
-  const module = getModule(moduleId);
+  const mod = getModule(moduleId);
   const learning = useModuleLearning(moduleId, null);
   const current = learning.progress.stage;
   const stageForEvents: Stage | null = current === "completado" ? null : current;
@@ -84,7 +84,7 @@ export function ModulePlayer({ moduleId }: { moduleId: string }) {
     window.scrollTo({ top: 0 });
   }, [current, now, track, update]);
 
-  if (!module) return <main className="page">Módulo no encontrado.</main>;
+  if (!mod) return <main className="page">Módulo no encontrado.</main>;
   if (!ready) {
     return (
       <main className="page">
@@ -104,7 +104,7 @@ export function ModulePlayer({ moduleId }: { moduleId: string }) {
             ← Inicio
           </Link>
           <span className="tiny muted">
-            {module.discipline} · M{module.number}
+            {mod.discipline} · M{mod.number}
           </span>
         </div>
         <Stepper current={current} completed={progress.completedStages} />
@@ -113,7 +113,7 @@ export function ModulePlayer({ moduleId }: { moduleId: string }) {
       {Current ? (
         <Current
           key={current}
-          module={module}
+          module={mod}
           progress={progress}
           update={update}
           track={track}
@@ -128,17 +128,17 @@ export function ModulePlayer({ moduleId }: { moduleId: string }) {
 }
 
 function CompletedView({ moduleId }: { moduleId: string }) {
-  const module = getModule(moduleId)!;
+  const mod = getModule(moduleId)!;
   const { progress } = useModuleLearning(moduleId, null);
-  const status = masteryStatus(module, progress.verification.records);
+  const status = masteryStatus(mod, progress.verification.records);
   const understood = Object.values(progress.connections.answered).filter(Boolean).length;
   const review = nextReview(progress.reviews);
   return (
     <div className="stack appear">
       <div className="card card-success stack pop">
-        <span className="chip chip-teal">M{module.number} completo · {progressPercent(progress)} %</span>
+        <span className="chip chip-teal">M{mod.number} completo · {progressPercent(progress)} %</span>
         <h1>Le pusiste nombre a lo desconocido.</h1>
-        <p className="muted">{module.title}</p>
+        <p className="muted">{mod.title}</p>
       </div>
       <div className="stack-sm">
         <div className="card-inset spread">
@@ -148,7 +148,7 @@ function CompletedView({ moduleId }: { moduleId: string }) {
         <div className="card-inset spread">
           <span>Conexiones descubiertas</span>
           <strong>
-            {understood} de {module.connections.length}
+            {understood} de {mod.connections.length}
           </strong>
         </div>
         <div className="card-inset spread">
